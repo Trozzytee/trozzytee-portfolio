@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #17191e;
+  --surface: #20232a;
+  --surface-raised: #252932;
+  --foreground: #f2f2f0;
+  --muted: #9297a2;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #e44747;
+  --accent-hover: #f05a5a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space);
+  --font-code: var(--font-mono);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(228, 71, 71, .3); color: white; }
+
+.container-shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.section-pad { padding-block: 112px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--accent); font: 600 11px/1.2 var(--font-code), monospace;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.display-title { font-family: var(--font-space), sans-serif; letter-spacing: -.065em; }
+.accent-text { color: var(--accent); }
+.panel { background: var(--surface); border: 1px solid var(--border); }
+.button-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 19px; border-radius: 8px;
+  background: var(--accent); color: white; font-size: 13px; font-weight: 650;
+  transition: background .2s ease, transform .2s ease;
+}
+.button-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.button-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 18px; border: 1px solid var(--border);
+  border-radius: 8px; color: var(--foreground); font-size: 13px; font-weight: 600;
+  transition: border-color .2s ease, background .2s ease;
+}
+.button-secondary:hover { border-color: rgba(228,71,71,.65); background: rgba(228,71,71,.06); }
+
+@media (max-width: 700px) {
+  .container-shell { width: min(100% - 36px, 1160px); }
+  .section-pad { padding-block: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
